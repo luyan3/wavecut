@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15345a">
+  <meta name="description" content="A browser-based 2D FDTD workbench for integrated optics. Launch a guided wave, move two flux probes and export the measured traces.">
+  <title>Wavecut</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="plate.css">
+  <script defer src="yee.js"></script>
+  <script defer src="devices.js"></script>
+  <script defer src="runner.js"></script>
+  <script defer src="drawing.js"></script>
+  <script defer src="studio.js"></script>
+</head>
+<body>
+<header>
+  <h1><img src="mark.svg" alt="">Wavecut</h1>
+  <nav id="devices">
+    <button id="fork">
+      <svg viewBox="0 0 44 28"><path d="M1 14h10c5 0 4-7 10-7h4M11 14c5 0 4 7 10 7h4M25 2v24m7-21q9 9 0 18m5-21q11 12 0 24"/></svg>
+      <span data-t="fork"></span>
+    </button>
+    <button id="pair">
+      <svg viewBox="0 0 44 28"><path d="M1 5h3c7 0 6 6 14 6h8c8 0 7-6 14-6h3M1 23h3c7 0 6-6 14-6h8c8 0 7 6 14 6h3"/></svg>
+      <span data-t="pair"></span>
+    </button>
+    <button id="block">
+      <svg viewBox="0 0 44 28"><path d="M1 14h10m0-9h21v18H11zM32 10h11m-11 8h11"/></svg>
+      <span data-t="block"></span>
+    </button>
+    <button id="ring">
+      <svg viewBox="0 0 44 28"><path d="M1 2h42M1 26h42"/><circle cx="22" cy="14" r="8.5"/></svg>
+      <span data-t="ring"></span>
+    </button>
+    <button id="guide">
+      <svg viewBox="0 0 44 28"><path d="M1 11h42M1 17h42"/></svg>
+      <span data-t="guide"></span>
+    </button>
+  </nav>
+  <div class="actions">
+    <button id="lang"></button>
+    <button id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 5 2.2c-1.4 1.1-2 1.4-2 2.8m0 3v.2"/></svg></button>
+    <button id="save"><svg viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></svg><span data-t="save"></span></button>
+  </div>
+</header>
+<main>
+  <section id="controls">
+    <div class="source">
+      <div class="choice">
+        <button id="cw"><svg viewBox="0 0 30 16"><path d="M1 8Q4 0 6 8T11 8T16 8T21 8T26 8L29 8"/></svg><span data-t="cw"></span></button>
+        <button id="pulse"><svg viewBox="0 0 30 16"><path d="M1 8h5q3-5 4 0t4 0 4 0 4 0h7"/></svg><span data-t="pulse"></span></button>
+      </div>
+      <div id="sourceDial"></div>
+    </div>
+    <div id="geometry">
+      <div class="heading">
+        <h2 id="name"></h2>
+        <button id="reset"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 1.4 7"/></svg></button>
+      </div>
+      <div id="parameters"></div>
+    </div>
+    <div class="sampling">
+      <label for="mesh" data-t="mesh"></label>
+      <select id="mesh"><option value="0.05">50 nm</option><option value="0.04">40 nm</option><option value="0.025">25 nm</option></select>
+    </div>
+  </section>
+
+  <section id="area">
+    <div id="paper">
+      <canvas id="field"></canvas>
+      <canvas id="lines"></canvas>
+      <button class="probe" id="a">A</button>
+      <button class="probe" id="b">B</button>
+      <div id="warming" hidden><span data-t="warming"></span><progress max="1" value="0"></progress></div>
+    </div>
+    <div class="mode">
+      <div class="choice">
+        <button id="signed">E<sub>z</sub></button>
+        <button id="mean" data-t="mean"></button>
+        <button id="index" data-t="index"></button>
+      </div>
+      <div id="scale"><span></span><i></i><span></span></div>
+    </div>
+    <div id="pointer"></div>
+    <div id="status" role="status"></div>
+  </section>
+</main>
+<footer>
+  <section id="transport">
+    <div class="transport-row">
+      <button id="restart"><svg viewBox="0 0 24 24"><path d="M4 5v14M19 5 8 12l11 7z"/></svg></button>
+      <button id="play">
+        <svg viewBox="0 0 24 24"><path class="playing" d="M6 4h4v16H6zm8 0h4v16h-4z"/><path class="idle" d="M6 3l15 9-15 9z"/></svg>
+      </button>
+      <button id="step"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7z"/></svg></button>
+      <button id="rate">1×</button>
+    </div>
+    <div class="timing"><output id="clock">0.00 fs</output><span id="dt"></span></div>
+  </section>
+  <section id="scope">
+    <div class="scope-key">
+      <span><span data-t="scope"></span><span id="axis"></span></span>
+      <span id="hint" data-t="hint"></span>
+      <button id="powerInfo" data-t="power"></button>
+    </div>
+    <div class="scope-content">
+      <div class="symbols"><strong>A</strong><strong>B</strong></div>
+      <canvas id="trace"></canvas>
+      <div class="values"><output id="p0">—</output><output id="p1">—</output></div>
+    </div>
+  </section>
+</footer>
+<dialog id="notes">
+  <form method="dialog"><button class="close">×</button></form>
+  <h2 data-t="help"></h2>
+  <div id="copy"></div>
+</dialog>
+<dialog id="export">
+  <form method="dialog"><button class="close">×</button></form>
+  <h2 data-t="save"></h2>
+  <p id="saveInfo"></p>
+  <button id="downloadCSV"><span data-t="csv"></span><b>CSV</b></button>
+  <button id="downloadJSON"><span data-t="json"></span><b>JSON</b></button>
+  <button id="downloadPNG"><span data-t="png"></span><b>PNG</b></button>
+</dialog>
+<noscript>Wavecut requires JavaScript.</noscript>
+</body>
+</html>

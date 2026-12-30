@@ -92,3 +92,7 @@ This is a scalar-polarization, two-dimensional model of a planar circuit. It doe
 | Center-fed MMI | A and B fields and fluxes agree within $10^{-4}$ after 2,400 steps |
 
 The normal-incidence echo test characterizes one pulse and boundary orientation. It gives no bound on grazing waves, corners or a long-lived ring resonance.
+
+## License
+
+[MIT](LICENSE) © 2026 luyan3.

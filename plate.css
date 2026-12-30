@@ -251,6 +251,7 @@ dialog h2 { margin: 0 0 26px; }
 dialog p { font-size: 15px; color: #c5d8ec; line-height: 1.6; }
 dialog p + p { margin-top: 17px; }
 dialog strong { display: block; color: white; }
+dialog a { color: white; text-underline-offset: .2em; }
 #export > button { margin-top: 15px; justify-content: space-between; width: 100%; padding: 9px 0; border-bottom: 1px solid var(--rail); }
 #export b { color: var(--b); }
 @media (max-width: 1210px) {

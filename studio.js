@@ -43,9 +43,13 @@
       ["模型范围", "二维 TMz 有限差分仿真使用分裂场 PML，柯朗数为 0.68。芯层与背景折射率默认取 2.80 和 1.44。忽略垂直约束、材料色散及吸收。比较谐振位置时，请先检查网格细化的影响。"]
     ]
   ];
-  let lang = navigator.language.startsWith("zh") ? 1 : 0;
+  const link = new URLSearchParams(location.search);
+  const requested = link.get("device");
+  let lang = link.has("lang") ? Number(link.get("lang") === "zh") : Number(navigator.language.startsWith("zh"));
   const t = key => labels[key][lang];
-  let config = Lab.defaults(), mode = "signed", running = !reduced.matches;
+  let config = Lab.defaults(Object.hasOwn(Lab.devices, requested) ? requested : "fork");
+  config.pulse = link.get("source") === "pulse";
+  let mode = "signed", running = !reduced.matches;
   let worker, frame, grid, targetTime, busy = false, failed = false;
   let cursor = null, traceX = null, markers = "", generation = 0;
   let speed = 1, elapsed = 0, last = 0, steps = 0, pendingExport;
@@ -116,6 +120,15 @@
     for (const btn of document.querySelectorAll(".close")) describe(btn, t("close"));
     describe($("trace"), t("inspect"));
     $("copy").innerHTML = notes[lang].map(([a,b]) => `<p><strong>${a}</strong>${b}</p>`).join("");
+    const resources = document.createElement("p");
+    const repo = document.createElement("a");
+    repo.href = "https://github.com/luyan3/wavecut";
+    repo.textContent = lang ? "源码与数值检验" : "Source and numerical checks";
+    const discussion = document.createElement("a");
+    discussion.href = repo.href + "/issues/1";
+    discussion.textContent = lang ? "讨论脉冲积分窗口" : "Discuss pulse integration";
+    resources.append(repo, " · ", discussion);
+    $("copy").append(resources);
     controls();
     if (frame) refresh();
   }

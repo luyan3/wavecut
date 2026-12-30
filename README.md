@@ -17,7 +17,7 @@ Download the repository and open `index.html` for offline use. The app needs a m
 | Two apertures | Choose **Envelope**, then change **Upper arm Δn** from 0 to 0.2. | A 2.2 µm index patch changes the relative phase at the openings. The fringes shift. |
 | Coupler | Set the length to 6 µm. Compare 100, 140 and 220 nm gaps. | The cross port B can get brighter when the gap increases. See the [grid comparison](#a-coupler-on-three-grids). |
 | MMI | Vary the width or length of the multimode section. | The two output cuts stay symmetric while the fraction captured by the guides changes. |
-| Ring | Choose **Pulse**, then watch the lower bus after the first through pulse. | Energy leaves the cavity over successive round trips. B faces left on the drop bus. |
+| [Ring](https://luyan3.github.io/wavecut/?device=ring&source=pulse) | Choose **Pulse**, then watch the lower bus after the first through pulse. | Energy leaves the cavity over successive round trips. B faces left on the drop bus. |
 | Straight | Choose **Continuous** and compare A with B. | The two fields have a phase delay. Their averaged fluxes should both approach 100%. |
 
 ## Reading the drawing

@@ -1,6 +1,6 @@
 # Wavecut
 
-[**Open the workbench**](https://luyan3.github.io/wavecut/)　 [中文实验手册](docs/zh-CN.md)
+[**Open the workbench**](https://luyan3.github.io/wavecut/)　 [中文实验手册](docs/zh-CN.md) · [8 photonics labs · 硅光实验手册](https://luyan3.github.io/mzi-studio/labs/#wavecut)
 
 Launch a guided wave into two apertures, change the index on one arm, and follow an interference minimum across the slab. Drag either probe into the minimum to see what happens to the field and the power crossing the probe.
 

@@ -28,6 +28,8 @@ Download the repository and open `index.html` for offline use. The app needs a m
 - **Mean flux** integrates the normal Poynting component along each bar, then averages over approximately three optical cycles. Positive flow follows the arrow. The aperture is 0.60 µm in the two-aperture experiment and 1.40 µm elsewhere. A local flux can include radiation and reflections.
 - The denominator is the incident continuous-wave mode power, including in pulse mode. Percentages are local flux ratios. They can be negative or briefly exceed 100%. Determining modal transmission or pulse energy would require additional processing.
 
+[How long should the probes record a pulse?](https://github.com/luyan3/wavecut/issues/1) · 脉冲能量要积分到什么时候？
+
 Continuous mode advances quickly to 240 fs before slowing down. This gives the field time to traverse the drawing. A ring can require many more cycles to settle. **Restart** launches from zero. Press **Space** on the background to pause or resume. The step button advances exactly one Yee time step. Playback speed changes how often the solver advances, leaving the physical time step fixed. With reduced motion enabled, the first continuous-wave view pauses after the initial calculation.
 
 ## A coupler on three grids

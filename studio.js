@@ -115,8 +115,9 @@
     document.documentElement.lang = lang ? "zh-CN" : "en";
     document.title = lang ? "Wavecut 片上光场仿真" : "Wavecut — Integrated optics";
     $("lang").textContent = lang ? "EN" : "中文";
+    $("github").title = lang ? "在 GitHub 上查看源码与数值检验" : "Source and numerical checks on GitHub";
     for (const el of document.querySelectorAll("[data-t]")) el.textContent = t(el.dataset.t);
-    for (const name of ["help","reset","restart","step","rate","signed"]) describe($(name), t(name));
+    for (const name of ["help","save","reset","restart","step","rate","signed"]) describe($(name), t(name));
     for (const btn of document.querySelectorAll(".close")) describe(btn, t("close"));
     describe($("trace"), t("inspect"));
     $("copy").innerHTML = notes[lang].map(([a,b]) => `<p><strong>${a}</strong>${b}</p>`).join("");

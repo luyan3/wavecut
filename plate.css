@@ -64,6 +64,9 @@ nav svg { width: 35px; height: 26px; stroke-width: 1.85; }
 nav [aria-pressed=true] svg { color: var(--b); }
 nav [aria-pressed=true] { font-weight: 600; }
 .actions { gap: 18px; font-size: 14px; }
+#github { display: inline-flex; align-items: center; min-height: 36px; color: var(--a); text-underline-offset: 4px; }
+#github:hover { color: white; }
+#github:focus-visible { outline: 2px solid var(--b); outline-offset: 3px; }
 .actions button { min-width: 26px; }
 #save { gap: 7px; }
 .actions svg { width: 19px; }
@@ -264,7 +267,7 @@ dialog a { color: white; text-underline-offset: .2em; }
   #controls { gap: 29px; }
   .choice button { font-size: 14px; }
 }
-@media (max-width: 1020px) {
+@media (max-width: 1080px) {
   nav { gap: 18px; }
   nav button span { display: none; }
   nav svg { width: 38px; }
@@ -334,4 +337,10 @@ dialog a { color: white; text-underline-offset: .2em; }
   .timing { gap: 6px; }
   #axis { margin-left: 6px; }
   .scope-key { gap: 6px; font-size: 12px; }
+}
+@media (max-width: 390px) {
+  .actions { gap: 5px; font-size: 13px; }
+  #save span { display: none; }
+  h1 { font-size: 21px; gap: 4px; }
+  h1 img { width: 28px; }
 }
